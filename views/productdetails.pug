@@ -1,0 +1,13 @@
+doctype html
+html(lang="en")
+    head
+       include includes/head.pug
+
+    body 
+        h1 #{book.title}
+        img(src=`${book.thumbnailUrl}`, alt="")
+        h1 Rs.#{book.price}
+        if incart
+            a.btn.btn-warning(href=`/gotocart`) GotoCart
+        else
+            a.btn.btn-success(href=`/addToCart/${book['_id']}`) AddToCart

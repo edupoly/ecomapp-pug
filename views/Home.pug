@@ -1,0 +1,24 @@
+doctype html
+html
+    head
+        include includes/head.pug
+    body
+        header
+            h1 Welcome to EcomApp
+            nav
+                ul
+                    li: a(href="/") Home
+                    li: a(href="/products") Products
+                    li: a(href="/cart") Cart
+                    li: a(href="/contact") Contact
+        main
+            section.d-flex.flex-wrap.mx-5.justify-content-between
+                each book in books 
+                    div.card(style="width: 12.5rem;")
+                        img.card-img-top(src=`${book.thumbnailUrl}` alt="...")
+                        .card-body
+                            b.card-title #{book.title.slice(0,10)}
+                            p.card-text #{book.shortDescription && book.shortDescription.slice(0,20)}
+                            a.btn.btn-primary(href=`/knowmore/${book['_id']}`) Know More
+        footer
+            p &copy; 2024 EcomApp. All rights reserved.

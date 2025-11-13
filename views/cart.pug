@@ -1,0 +1,20 @@
+html 
+    head 
+        include includes/head.pug
+    body
+        h1 Shopping Cart
+        if cartItems && cartItems.length
+            table
+                thead
+                    tr
+                        th BID
+                        th Count
+                        th Timestamp
+                tbody
+                    each item in cartItems
+                        tr
+                            td= item.bid
+                            td= item.count
+                            td= new Date(item.timestamp).toLocaleString()
+        else
+            p Your cart is empty.
